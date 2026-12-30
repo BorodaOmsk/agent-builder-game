@@ -1073,3 +1073,24 @@ a.level-card:hover {
 .author {
   margin: 1.5rem 0;
 }
+
+/* Кнопки масштаба поля: крупный светлый символ на тёмной кнопке */
+.zoom-controls .react-flow__controls-button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: #e5e7eb;
+  background: #17233f;
+  border: 1px solid #334155;
+}
+.zoom-controls .react-flow__controls-button:hover {
+  background: #22315a;
+  color: #fff;
+}
+.zoom-controls .react-flow__controls-button:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 1px;
+}

@@ -1,5 +1,6 @@
 import {
   Background,
+  ControlButton,
   Controls,
   MarkerType,
   ReactFlow,
@@ -21,6 +22,26 @@ import { isValidLink, linkNodes, unlink } from './graphOps';
 import { Inspector } from './Inspector';
 
 const nodeTypes = { game: GameNode };
+
+/** Масштаб поля: крупные символы вместо иконок и подсказки на языке игры. Блокировки поля нет: новичку она мешает. */
+function ZoomControls() {
+  const { t } = useTranslation();
+  const { zoomIn, zoomOut, fitView } = useReactFlow();
+  const buttons = [
+    { symbol: '＋', label: t('graph.zoomIn'), action: () => zoomIn(), id: 'zoom-in' },
+    { symbol: '−', label: t('graph.zoomOut'), action: () => zoomOut(), id: 'zoom-out' },
+    { symbol: '⤢\uFE0E', label: t('graph.fitView'), action: () => fitView({ padding: 0.12, maxZoom: 1.1 }), id: 'fit-view' },
+  ];
+  return (
+    <Controls showZoom={false} showFitView={false} showInteractive={false} className="zoom-controls">
+      {buttons.map((b) => (
+        <ControlButton key={b.id} onClick={b.action} title={b.label} aria-label={b.label} data-testid={b.id}>
+          <span aria-hidden>{b.symbol}</span>
+        </ControlButton>
+      ))}
+    </Controls>
+  );
+}
 
 const EDGE_STYLE: Record<string, { stroke: string; strokeDasharray?: string }> = {
   attach: { stroke: '#ea580c', strokeDasharray: '6 4' },
@@ -220,7 +241,7 @@ function EditorInner({ graph, onChange, palette, tools, servers, lang, highlight
           proOptions={{ hideAttribution: false }}
         >
           <Background gap={16} />
-          <Controls />
+          <ZoomControls />
         </ReactFlow>
       </div>
       <Inspector

@@ -13,7 +13,10 @@
       "team": "team",
       "handoff": "dialog handoff"
     },
-    "connections": "Drag connections with the mouse (the dots on a block's edges) or create them in the block settings, in the \"Connections\" section."
+    "connections": "Drag connections with the mouse (the dots on a block's edges) or create them in the block settings, in the \"Connections\" section.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fitView": "Show the whole graph"
   },
   "tutorial": {
     "title": "Tutorial: your first graph",
