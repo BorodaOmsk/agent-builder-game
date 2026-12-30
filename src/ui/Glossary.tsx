@@ -40,6 +40,7 @@ export function Glossary() {
     <section className="about glossary" aria-labelledby="glossary-title">
       <h1 id="glossary-title">{t('glossary.title')}</h1>
       <p>{t('glossary.intro')}</p>
+      <div className="table-scroll">
       <table className="glossary-table">
         <thead>
           <tr>
@@ -65,6 +66,7 @@ export function Glossary() {
           })}
         </tbody>
       </table>
+      </div>
       <p className="muted small">{t('glossary.note')}</p>
       <h2 id="terms">{t('glossary.terms')}</h2>
       <dl className="terms" data-testid="terms">

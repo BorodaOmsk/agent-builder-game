@@ -1249,3 +1249,122 @@ a.level-card:hover {
   width: fit-content;
   margin: 0.3rem 0;
 }
+
+/* ---------- Путь новичка ---------- */
+/* Колонка слева: «что делать» сверху, теория ниже. Прокручивается целиком, как раньше. */
+.level-col {
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  max-height: calc(100vh - 52px);
+  position: sticky;
+  top: 52px;
+}
+.level-col .level-side {
+  background: none;
+  border: none;
+  overflow: visible;
+  max-height: none;
+  position: static;
+}
+.level-col .level-intro {
+  padding-bottom: 0;
+}
+.level-col .level-more {
+  padding-top: 0;
+}
+.theory-main > summary {
+  font-size: 1rem;
+}
+.continue {
+  display: inline-block;
+  margin: 4px 0 8px;
+}
+.level-card.current {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.45);
+}
+.recap-done {
+  color: #4ade80;
+  font-weight: 600;
+}
+.recap-total {
+  white-space: nowrap;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.mobile-only {
+  display: none;
+}
+.desktop-hint {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border: 1px solid #ca8a04;
+  border-radius: 6px;
+  background: rgba(202, 138, 4, 0.1);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1100px) {
+  /* Один столбец: цель и «простыми словами» → задание → теория и подсказки */
+  .level-col {
+    display: contents;
+  }
+  .level-intro {
+    order: 1;
+  }
+  .level-main {
+    order: 2;
+  }
+  .level-more {
+    order: 3;
+    border-top: 1px solid var(--border);
+  }
+  .level-col .level-side {
+    background: var(--panel);
+  }
+  .level-col .level-intro {
+    padding-bottom: 12px;
+  }
+  .level-col .level-more {
+    padding-top: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .mobile-only {
+    display: block;
+  }
+  .topbar {
+    gap: 8px 12px;
+    padding: 8px 12px;
+  }
+  .brand small {
+    display: none;
+  }
+  .topnav {
+    order: 3;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    width: 100%;
+  }
+  .star-total {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 1100px) {
+  /* В одном столбце палитра и настройки растут по содержимому, а не сжимаются до заголовка */
+  .graph-editor {
+    grid-template-rows: auto;
+    grid-auto-rows: auto;
+    /* высота задана инлайн для широкого экрана; в столбик она не нужна */
+    height: auto !important;
+  }
+  .graph-editor .palette,
+  .graph-editor .inspector {
+    overflow: visible;
+    min-height: auto;
+  }
+}

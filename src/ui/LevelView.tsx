@@ -14,6 +14,11 @@ import { PromptLab } from './PromptLab';
 import { StarRules } from './Results';
 import { WidgetHost } from './widgets/WidgetHost';
 
+/** Примерное время чтения: 150 слов в минуту, не меньше минуты. */
+function readingMinutes(text: string): number {
+  return Math.max(1, Math.round(text.split(/\s+/).length / 150));
+}
+
 export function LevelView({ id }: { id: string }) {
   const { t } = useTranslation();
   const level = levelById(id);
@@ -52,7 +57,8 @@ export function LevelView({ id }: { id: string }) {
 
   return (
     <div className={`level level-${level.kind}`}>
-      <aside className="level-side" aria-label={t('level.theory')}>
+      <div className="level-col">
+      <aside className="level-side level-intro" aria-label={t('level.goal')}>
         <a className="back" href={hrefOf({ name: 'map' })}>
           {t('level.back')}
         </a>
@@ -82,8 +88,10 @@ export function LevelView({ id }: { id: string }) {
             <Markdown text={fillRefs(tr(level.basics, lang))} />
           </div>
         )}
-        <details className="theory" open>
-          <summary>{t('level.theory')}</summary>
+      </aside>
+      <aside className="level-side level-more" aria-label={t('level.theory')}>
+        <details className="theory theory-main" data-testid="theory">
+          <summary>📖 {t('theory.more', { min: readingMinutes(tr(level.theory, lang)) })}</summary>
           <Markdown text={fillRefs(tr(level.theory, lang))} />
         </details>
         {level.practice && (
@@ -111,7 +119,13 @@ export function LevelView({ id }: { id: string }) {
         )}
         <Hints level={level} />
       </aside>
+      </div>
       <section className="level-main">
+        {level.kind === 'graph' && (
+          <p className="mobile-only desktop-hint" role="note" data-testid="desktop-hint">
+            🖥️ {t('level.desktopHint')}
+          </p>
+        )}
         {justDone !== null && (
           <div className="complete-banner" role="status" data-testid="complete-banner">
             <span>

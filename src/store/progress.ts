@@ -30,6 +30,9 @@ export interface ProgressState {
   solutions: Record<string, SavedSolution>;
   unlockAll: boolean;
   sandbox?: SandboxSpec;
+  /** Лучший результат теста «Итог модуля»: номер модуля → число правильных ответов. */
+  recaps: Record<number, number>;
+  setRecap: (module: number, correct: number) => void;
   setLang: (lang: Lang) => void;
   complete: (id: string, stars: number) => void;
   saveSolution: (id: string, patch: Partial<SavedSolution>) => void;
@@ -52,6 +55,8 @@ export const useProgress = create<ProgressState>()(
       levels: {},
       solutions: {},
       unlockAll: false,
+      recaps: {},
+      setRecap: (module, correct) => set((s) => ({ recaps: { ...s.recaps, [module]: Math.max(s.recaps?.[module] ?? 0, correct) } })),
       setLang: (lang) => set({ lang }),
       complete: (id, stars) =>
         set((s) => {
@@ -70,7 +75,7 @@ export const useProgress = create<ProgressState>()(
         }),
       setUnlockAll: (v) => set({ unlockAll: v }),
       setSandbox: (spec) => set({ sandbox: spec }),
-      reset: () => set({ levels: {}, solutions: {}, unlockAll: false, sandbox: undefined }),
+      reset: () => set({ levels: {}, solutions: {}, unlockAll: false, sandbox: undefined, recaps: {} }),
     }),
     {
       name: STORAGE_KEY,
@@ -81,7 +86,7 @@ export const useProgress = create<ProgressState>()(
         if (version < STORAGE_VERSION) return persisted as ProgressState;
         return persisted as ProgressState;
       },
-      partialize: (s) => ({ lang: s.lang, levels: s.levels, solutions: s.solutions, unlockAll: s.unlockAll, sandbox: s.sandbox }) as unknown as ProgressState,
+      partialize: (s) => ({ lang: s.lang, levels: s.levels, solutions: s.solutions, unlockAll: s.unlockAll, sandbox: s.sandbox, recaps: s.recaps }) as unknown as ProgressState,
     },
   ),
 );

@@ -31,6 +31,8 @@ export function MapView() {
   const ids = LEVELS.map((l) => l.id);
   const done = LEVELS.filter((l) => levels[l.id]?.completed).length;
   const totalStars = Object.values(levels).reduce((a, l) => a + l.stars, 0);
+  // Следующий шаг: первый непройденный открытый уровень.
+  const current = LEVELS.find((l) => !levels[l.id]?.completed && isUnlocked(ids, levels, l.id, unlockAll));
 
   return (
     <div className="map">
@@ -40,6 +42,11 @@ export function MapView() {
           <div style={{ width: `${(done / LEVELS.length) * 100}%` }} />
         </div>
         <p className="muted">{t('map.progress', { done, total: LEVELS.length })}</p>
+        {current && (
+          <a className="button primary continue" href={hrefOf({ name: 'level', id: current.id })} data-testid="continue">
+            ▶ {done === 0 ? t('map.start', { n: current.num, title: tr(current.title, lang) }) : t('map.continue', { n: current.num, title: tr(current.title, lang) })}
+          </a>
+        )}
         <div className="map-tools">
           <label>
             <input type="checkbox" checked={unlockAll} onChange={(e) => setUnlockAll(e.target.checked)} /> {t('app.unlockAll')}
@@ -89,7 +96,7 @@ export function MapView() {
                 return (
                   <li key={l.id}>
                     {open ? (
-                      <a className={`level-card ${p?.completed ? 'done' : ''}`} href={hrefOf({ name: 'level', id: l.id })} data-testid={`level-${l.id}`}>
+                      <a className={`level-card ${p?.completed ? 'done' : ''} ${current?.id === l.id ? 'current' : ''}`} aria-current={current?.id === l.id ? 'step' : undefined} href={hrefOf({ name: 'level', id: l.id })} data-testid={`level-${l.id}`}>
                         {content}
                       </a>
                     ) : (

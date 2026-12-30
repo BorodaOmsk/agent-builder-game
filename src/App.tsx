@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LANGS } from './i18n';
 import { LEVELS } from './levels';
+import { RECAPS } from './levels/recaps';
 import { hrefOf, useRoute } from './router';
 import { useProgress } from './store/progress';
 import { About } from './ui/About';
@@ -20,6 +21,8 @@ export function App() {
   const setLang = useProgress((s) => s.setLang);
   const levels = useProgress((s) => s.levels);
   const totalStars = Object.values(levels).reduce((a, l) => a + l.stars, 0);
+  const recaps = useProgress((s) => s.recaps);
+  const recapsDone = Object.values(recaps ?? {}).filter((n) => n === 3).length;
 
   useEffect(() => {
     if (i18n.language !== lang) void i18n.changeLanguage(lang);
@@ -55,6 +58,9 @@ export function App() {
             {t('app.about')}
           </a>
         </nav>
+        <span className="recap-total muted small" title={t('recap.totalTitle')} data-testid="recap-total">
+          📌 {recapsDone}/{RECAPS.length}
+        </span>
         <span className="star-total" title={t('app.stars')}>
           ★ {totalStars} / {LEVELS.length * 3}
         </span>

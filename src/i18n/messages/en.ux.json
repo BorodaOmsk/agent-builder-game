@@ -1,0 +1,29 @@
+{
+  "run": {
+    "starRules": "Stars: ★ — pass all tests; ★★ — {{two}}; ★★★ — {{three}}",
+    "metric_tokens": "spend at most {{max}} tokens",
+    "metric_cost": "spend at most {{max}} credits",
+    "metric_llmCalls": "at most {{max}} model calls",
+    "metric_nodes": "use {{max}} blocks or fewer",
+    "cost": "Cost, credits"
+  },
+  "story": {
+    "parLine": "Reference solution: {{cost}} credits · {{tokens}} tokens · {{calls}} model calls",
+    "parNodesLine": " · {{n}} blocks"
+  },
+  "map": {
+    "start": "Start with level {{n}}: {{title}}",
+    "continue": "Continue: level {{n}}. {{title}}"
+  },
+  "level": {
+    "desktopHint": "The builder is easier on a computer. On a phone you can connect blocks in the Connections section of the block settings."
+  },
+  "theory": {
+    "more": "Theory: how it works (≈{{min}} min)"
+  },
+  "recap": {
+    "done": "✓ mastered",
+    "partial": "{{n}} of 3 correct",
+    "totalTitle": "Modules mastered (all answers in the Module recap are correct)"
+  }
+}

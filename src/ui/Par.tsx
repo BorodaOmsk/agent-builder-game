@@ -4,7 +4,7 @@ import type { Lang } from '../core/types';
 import { runLevel } from '../engine/runner';
 import { resolve, type LevelDef } from '../levels/types';
 
-/** «Пар» уровня: метрики эталонного решения (без самого решения), чтобы было с чем сравнивать себя. */
+/** «Эталон» уровня: метрики эталонного решения (без самого решения), чтобы было с чем сравнивать себя. */
 export function Par({ level, lang }: { level: LevelDef; lang: Lang }) {
   const { t } = useTranslation();
   const par = useMemo(() => {
@@ -18,11 +18,11 @@ export function Par({ level, lang }: { level: LevelDef; lang: Lang }) {
     return null;
   }, [level, lang]);
   if (!par) return null;
-  const round = (n: number) => Math.round(n * 100) / 100;
+  const cost = Math.round(par.cost * 10) / 10;
   return (
     <p className="par muted small" data-testid="par">
-      🏁 {t('story.par')}: {t('run.cost')} {round(par.cost)} · {t('run.tokens')} {par.tokens} · {t('run.llmCalls')} {par.llmCalls}
-      {par.nodes !== undefined && ` · ${t('story.parNodes')} ${par.nodes}`}
+      🏁 {t('story.parLine', { cost, tokens: par.tokens, calls: par.llmCalls })}
+      {par.nodes !== undefined && t('story.parNodesLine', { n: par.nodes })}
     </p>
   );
 }
