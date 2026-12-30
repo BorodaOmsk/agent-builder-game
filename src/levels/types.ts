@@ -1,7 +1,7 @@
 import type { Lang, ModelName, Text } from '../core/types';
 import type { Graph, Metrics, NodeType, TraceEvent } from '../engine/types';
 
-export type WidgetKind = 'tokens' | 'nextToken' | 'temperature' | 'context' | 'hallucination' | 'injection' | 'embeddings' | 'evals';
+export type WidgetKind = 'tokens' | 'nextToken' | 'temperature' | 'context' | 'hallucination' | 'injection' | 'embeddings' | 'evals' | 'overview' | 'tuning' | 'contextEng' | 'skills' | 'longrun';
 
 export interface PromptCfg {
   system: string;

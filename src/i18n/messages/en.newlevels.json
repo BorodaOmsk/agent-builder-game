@@ -1,0 +1,90 @@
+{
+  "app": {
+    "cheatsheet": "Cheat sheet",
+    "next": "What's next"
+  },
+  "map2": {
+    "flowRequest": "request",
+    "flowAgent": "agent",
+    "flowAnswer": "answer",
+    "seen": "visited",
+    "whereLearned": "Where it is covered",
+    "progress": "Parts opened: {{n}} of {{total}}",
+    "pick": "Pick a part of the diagram to see what it does."
+  },
+  "quiz": {
+    "score": "Correct: {{n}} of {{total}}"
+  },
+  "recap": {
+    "title": "Module recap and review questions",
+    "learned": "What you have mastered",
+    "mapHint": "Green marks the parts of the system you know after this module.",
+    "check": "Check yourself"
+  },
+  "tuning": {
+    "intro": "Pick one option for each situation. Explanations appear after you check."
+  },
+  "contextEng": {
+    "task": "Message {{n}}",
+    "request": "The customer writes",
+    "budget": "Context: {{n}} of {{max}} tokens",
+    "okMinimal": "✅ The agent will answer correctly, with nothing superfluous.",
+    "okExtra": "✅ The agent will answer correctly, but the context has extras: it is cheaper without them.",
+    "overBudget": "❌ The context does not fit into the window: {{n}} of {{max}} tokens.",
+    "missing": "❌ The agent is missing: {{what}}.",
+    "checkAll": "Check all three messages"
+  },
+  "skills": {
+    "calcTitle": "What it costs to keep every procedure in the prompt",
+    "perDay": "Requests per day",
+    "tokensPerRequest": "Tokens per request",
+    "costPerDay": "Credits per day",
+    "allInPrompt": "All {{n}} procedures in the system prompt",
+    "asSkills": "Skills: descriptions + one loaded procedure",
+    "pickTitle": "Choose the skill descriptions",
+    "pickHint": "The agent sees only the descriptions and uses them to decide which skill to load.",
+    "run": "Check on four requests",
+    "loaded": "✅ loaded {{name}}",
+    "none": "❌ no description matched: the agent works without the procedure",
+    "ambiguous": "❌ several skills match at once ({{names}}): the agent is confused",
+    "wrong": "❌ the wrong skill was loaded: {{name}}"
+  },
+  "longrun": {
+    "task": "Task: migrate a knowledge base of {{steps}} sections to a new portal. In one shift the agent manages {{capacity}} sections, and every shift starts with no memory.",
+    "run": "Run the shifts",
+    "session": "Shift {{n}}",
+    "evStartBlank": "Starts with no knowledge of previous work",
+    "evStartKnown": "Reads the progress file: sections {{steps}} are done",
+    "evDo": "Migrates section {{n}}",
+    "evReviewFail": "Evaluator: broken links in section {{n}}, send it back",
+    "evFix": "Fixes section {{n}} per the evaluator's notes",
+    "evDone": "Declares: \"Task complete\"",
+    "evConflict": "Six agents edit the shared table of contents and each other's links at once: changes overwrite each other",
+    "outcome": {
+      "success": "✅ Done in {{sessions}} shifts, every section migrated without errors. Cost: {{cost}} credits.",
+      "premature": "❌ The agent declared completion after only part of the work: without a plan it did not know how many sections there were.",
+      "loop": "❌ Every shift started from scratch and redid the same work. A note between shifts is needed.",
+      "hidden-bug": "❌ Every section was migrated, but one still has broken links and nobody noticed.",
+      "conflict": "❌ Agents without a shared plan got in each other’s way: the table of contents and links are broken."
+    }
+  },
+  "cheatsheet": {
+    "title": "Cheat sheet: which architecture to choose",
+    "intro": "Go from top to bottom and stop at the first \"yes\". Each next step is more expensive, slower and harder to debug.",
+    "yes": "Yes →",
+    "no": "No ↓",
+    "always": "Needed in any architecture",
+    "source": "The order follows the advice of Anthropic (Building Effective Agents) and OpenAI (A practical guide to building agents): start simple and add complexity only when tests show a gain."
+  },
+  "next": {
+    "title": "What's next: from the game to a real system",
+    "intro": "The game taught you how agent systems work on a simulation. Here is how to move to a real model and real data.",
+    "agentsTitle": "Agents that write code and operate computers",
+    "coding": "Coding agents (Claude Code, OpenAI Codex, GitHub Copilot, Cursor and others) work just like in the game: a model in a loop, tools like \"read file\", \"edit file\", \"run tests\", and limits. The good practices are the same: a clear task, tests to verify, and a human reviewing the changes.",
+    "computer": "Computer-use agents look at a screenshot and click buttons the way a person does. This lets them work with systems that have no API, but it is slower and riskier.",
+    "agentsSafety": "Both kinds need the rules from modules 4 and 5: a separate sandbox, least privilege, approval of dangerous actions and no secrets in the context.",
+    "frameworks": "Agent frameworks",
+    "frameworksNote": "All of them have the patterns from the game. Choose by your team’s language and model provider.",
+    "courses": "What to take next"
+  }
+}

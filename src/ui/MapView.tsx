@@ -4,6 +4,7 @@ import { LEVELS } from '../levels';
 import { MODULES } from '../levels/types';
 import { hrefOf } from '../router';
 import { AUTHOR_URL } from './author';
+import { ModuleRecap } from './ModuleRecap';
 import { isUnlocked, useProgress } from '../store/progress';
 
 export function Stars({ n, max = 3 }: { n: number; max?: number }) {
@@ -100,6 +101,7 @@ export function MapView() {
                 );
               })}
             </ol>
+            <ModuleRecap module={m.id} lang={lang} />
           </section>
         );
       })}

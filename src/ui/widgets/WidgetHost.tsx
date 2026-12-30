@@ -1,13 +1,18 @@
 import type { Lang } from '../../core/types';
 import type { LevelDef } from '../../levels/types';
+import { ContextEngWidget } from './ContextEngWidget';
 import { ContextWidget } from './ContextWidget';
 import { EmbeddingsWidget } from './EmbeddingsWidget';
 import { EvalsWidget } from './EvalsWidget';
 import { HallucinationWidget } from './HallucinationWidget';
 import { InjectionWidget } from './InjectionWidget';
+import { LongrunWidget } from './LongrunWidget';
 import { NextTokenWidget } from './NextTokenWidget';
+import { OverviewWidget } from './OverviewWidget';
+import { SkillsWidget } from './SkillsWidget';
 import { TemperatureWidget } from './TemperatureWidget';
 import { TokensWidget } from './TokensWidget';
+import { TuningWidget } from './TuningWidget';
 
 export interface WidgetProps {
   lang: Lang;
@@ -33,6 +38,16 @@ export function WidgetHost({ level, lang, onComplete }: { level: LevelDef } & Wi
       return <EmbeddingsWidget {...props} />;
     case 'evals':
       return <EvalsWidget {...props} />;
+    case 'overview':
+      return <OverviewWidget {...props} />;
+    case 'tuning':
+      return <TuningWidget {...props} />;
+    case 'contextEng':
+      return <ContextEngWidget {...props} />;
+    case 'skills':
+      return <SkillsWidget {...props} />;
+    case 'longrun':
+      return <LongrunWidget {...props} />;
     default:
       return null;
   }

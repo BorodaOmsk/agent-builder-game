@@ -7,9 +7,26 @@ import { module2 } from './module2';
 import { module3 } from './module3';
 import { module4 } from './module4';
 import { module5 } from './module5';
+import { longrunLevel, overviewLevel, skillsLevel, contextEngLevel, tuningLevel } from './newLevels';
 import { resolve, type LevelDef } from './types';
 
-const ORDERED: LevelDef[] = [...module0, ...module1, ...module2, ...module3, ...module4, ...module5, ...finalLevels];
+/** Вставляет уровни сразу после уровня с указанным id. */
+function after(list: LevelDef[], id: string, ...items: LevelDef[]): LevelDef[] {
+  const i = list.findIndex((l) => l.id === id);
+  if (i < 0) throw new Error(`level ${id} not found`);
+  return [...list.slice(0, i + 1), ...items, ...list.slice(i + 1)];
+}
+
+const ORDERED: LevelDef[] = [
+  overviewLevel,
+  ...module0,
+  ...module1,
+  ...module2,
+  ...after(module3, 'l18', tuningLevel, contextEngLevel),
+  ...module4,
+  ...after(module5, 'l28', skillsLevel, longrunLevel),
+  ...finalLevels,
+];
 
 /** Номер уровня — это его позиция на карте. Вставка нового уровня сама сдвигает нумерацию. */
 export const LEVELS: LevelDef[] = ORDERED.map((l, i) => ({ ...EXTRAS[l.id], ...l, num: i + 1 }));

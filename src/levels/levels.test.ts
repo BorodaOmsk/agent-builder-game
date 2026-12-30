@@ -7,8 +7,8 @@ import { resolve } from './types';
 const LANGS = ['ru', 'en'] as const;
 
 describe('описания уровней', () => {
-  it('35 уровней, все поля заполнены на двух языках', () => {
-    expect(LEVELS).toHaveLength(35);
+  it('40 уровней, все поля заполнены на двух языках', () => {
+    expect(LEVELS).toHaveLength(40);
     expect(validateLevels()).toEqual([]);
   });
 });

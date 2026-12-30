@@ -35,6 +35,92 @@ const OWASP_LLM = src('OWASP Top 10 для приложений на LLM', 'OWAS
 const OPENAI_AGENTS_SDK = src('OpenAI Agents SDK (handoffs, guardrails, трассировка)', 'OpenAI Agents SDK (handoffs, guardrails, tracing)', 'https://github.com/openai/openai-agents-python');
 
 export const EXTRAS: Record<string, LevelExtras> = {
+  // ===== Новые уровни =====
+  overview: {
+    basics: s(
+      'Это как схема метро перед поездкой: сначала видно все линии и пересадки, потом едешь по станциям. Здесь станции — части агентной системы, а линии — модули игры.',
+      'It is like a metro map before a trip: first you see every line and transfer, then you ride station by station. Here the stations are the parts of an agent system and the lines are the game modules.',
+    ),
+    practice: s(
+      `- Похожее деление на части есть во всех крупных руководствах: у OpenAI агент — это модель, инструменты и инструкции; у Anthropic — модель, расширенная поиском, инструментами и памятью.
+- Anthropic различает **workflow** (путь задан кодом) и **агента** (путь выбирает модель). В игре это модули 2 и 3.
+- В реальных проектах части добавляют по одной, начиная с самой простой, и проверяют тестами, стала ли система лучше.`,
+      `- All major guides divide a system in a similar way: for OpenAI an agent is a model, tools and instructions; for Anthropic it is a model augmented with retrieval, tools and memory.
+- Anthropic distinguishes a **workflow** (the path is fixed by code) from an **agent** (the model chooses the path). In the game these are modules 2 and 3.
+- Real projects add parts one at a time, starting with the simplest, and use tests to check whether the system improved.`,
+    ),
+    sources: [ANTHROPIC_AGENTS, OPENAI_GUIDE, MS_COURSE],
+  },
+  tuning: {
+    basics: s(
+      'Если новый сотрудник пишет не по форме, ему дают шаблон. Если не знает регламента, дают папку с документами. Если нужна справка из системы, он звонит в систему. Переучивать его с нуля стоит, только когда он годами делает одну и ту же работу и шаблона уже мало.',
+      'If a new employee writes in the wrong format, you give them a template. If they do not know a policy, you give them the binder. If they need data from a system, they call the system. Retraining them from scratch makes sense only when they do the same work for years and a template is no longer enough.',
+    ),
+    practice: s(
+      `- OpenAI в руководстве по оптимизации моделей советует тот же порядок: сначала промпт и примеры, затем поиск по данным, а дообучение — когда нужно закрепить формат или поведение на большом объёме.
+- Для дообучения нужны сотни или тысячи качественных примеров и набор тестов, чтобы убедиться, что стало лучше.
+- Дообучение и RAG не исключают друг друга: модель можно дообучить под стиль ответов, а факты по-прежнему подавать поиском.`,
+      `- OpenAI's model optimization guide advises the same order: prompt and examples first, then retrieval over your data, and fine-tuning when you need to lock in a format or behavior at volume.
+- Fine-tuning needs hundreds or thousands of good examples and a test set to confirm things got better.
+- Fine-tuning and RAG are not exclusive: you can fine-tune a model for answer style and still feed facts through search.`,
+    ),
+    sources: [
+      src('OpenAI: оптимизация моделей (промпт, RAG, дообучение)', 'OpenAI: model optimization (prompting, RAG, fine-tuning)', 'https://developers.openai.com/api/docs/guides/model-optimization'),
+      src('Lewis и др.: Retrieval-Augmented Generation (2020)', 'Lewis et al.: Retrieval-Augmented Generation (2020)', 'https://arxiv.org/abs/2005.11401'),
+    ],
+  },
+  contextEng: {
+    basics: s(
+      'Перед важным звонком вы кладёте на стол не все папки компании, а одну страницу: имя клиента, номер задачи, что обещали в прошлый раз. Так и с моделью: в окно кладут только то, что нужно для этого шага.',
+      'Before an important call you put not every company folder on your desk but one page: the customer name, the issue key, what was promised last time. Same with a model: the window gets only what this step needs.',
+    ),
+    practice: s(
+      `- Anthropic называет инженерию контекста главным умением при создании агентов: задача — найти самый маленький набор токенов, который даёт нужный результат.
+- Приёмы из практики: сжатие истории (compaction), заметки агента во внешнем файле, загрузка документов «по требованию» вместо всех сразу, отдельные субагенты со своим чистым окном.
+- По инженерии контекста вышли отдельные курсы, например у Hugging Face.`,
+      `- Anthropic calls context engineering the key skill in building agents: the goal is to find the smallest set of tokens that produces the desired result.
+- Practical techniques: compacting history, agent notes in an external file, loading documents on demand instead of all at once, separate subagents with their own clean window.
+- Whole courses now cover context engineering, for example at Hugging Face.`,
+    ),
+    sources: [ANTHROPIC_CONTEXT, src('Hugging Face: курс по инженерии контекста', 'Hugging Face: The Context Course', 'https://huggingface.co/learn/context-course/unit0/introduction')],
+  },
+  skills: {
+    basics: s(
+      'В службе поддержки на полке стоят папки с процедурами: «Возврат», «Доступы», «Сбой». Сотрудник помнит только надписи на корешках, а нужную папку открывает, когда приходит подходящее обращение.',
+      'A support desk has binders with procedures on a shelf: "Refunds", "Access", "Incident". An employee remembers only the labels on the spines and opens the right binder when a matching request comes in.',
+    ),
+    practice: s(
+      `- Agent Skills придумала Anthropic в 2025 году и опубликовала как открытый стандарт. Формат читают Claude, OpenAI Codex, Gemini CLI, Cursor, GitHub Copilot и другие агенты.
+- Навык — папка с файлом SKILL.md: сверху название и описание, ниже инструкция, рядом могут лежать скрипты и шаблоны.
+- Навыки из чужих источников проверяют так же, как код: в них могут быть скрипты, которые агент запустит с вашими правами.`,
+      `- Anthropic created Agent Skills in 2025 and published them as an open standard. Claude, OpenAI Codex, Gemini CLI, Cursor, GitHub Copilot and other agents read the format.
+- A skill is a folder with a SKILL.md file: a name and description at the top, instructions below, and possibly scripts and templates alongside.
+- Skills from outside sources are vetted like code: they may contain scripts the agent will run with your permissions.`,
+    ),
+    sources: [
+      src('Agent Skills: открытый стандарт', 'Agent Skills: the open standard', 'https://agentskills.io/home'),
+      src('Anthropic: Equipping agents for the real world with Agent Skills', 'Anthropic: Equipping agents for the real world with Agent Skills', 'https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills'),
+    ],
+  },
+  longrun: {
+    basics: s(
+      'Большой ремонт делают несколько бригад посменно. Чтобы следующая бригада не начинала заново, прораб с утра составляет план, а каждая смена оставляет запись в журнале. Готовую работу принимает не тот, кто её делал.',
+      'A big renovation is done by several crews in shifts. So that the next crew does not start over, the foreman writes a plan in the morning and each shift leaves a note in the log. Finished work is accepted by someone other than the person who did it.',
+    ),
+    practice: s(
+      `- Anthropic описывает долгих агентов именно так: агент-инициализатор готовит план и файл прогресса, рабочие сессии делают по одному шагу и оставляют записи, а отдельный оценщик проверяет результат.
+- В их опыте агенты без плана склонны объявлять задачу решённой слишком рано, а без внешней проверки не замечают собственных ошибок.
+- Записи между сессиями — обычные файлы: список задач, журнал прогресса, история изменений в git.`,
+      `- Anthropic describes long-running agents exactly this way: an initializer agent prepares a plan and a progress file, working sessions do one step each and leave notes, and a separate evaluator checks the result.
+- In their experience agents without a plan tend to declare the task done too early, and without an outside check they miss their own mistakes.
+- The notes between sessions are ordinary files: a task list, a progress log, the change history in git.`,
+    ),
+    sources: [
+      src('Anthropic: Effective harnesses for long-running agents', 'Anthropic: Effective harnesses for long-running agents', 'https://www.anthropic.com/research/effective-harnesses-for-long-running-agents'),
+      src('Anthropic: Harness design for long-running apps', 'Anthropic: Harness design for long-running apps', 'https://www.anthropic.com/research/harness-design-long-running-apps'),
+    ],
+  },
+
   // ===== Модуль 0 =====
   l01: {
     basics: s(

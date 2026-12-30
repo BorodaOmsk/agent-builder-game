@@ -1094,3 +1094,158 @@ a.level-card:hover {
   outline: 2px solid #a78bfa;
   outline-offset: 1px;
 }
+
+/* Схема агентной системы (уровень «Карта», итоги модулей) */
+.system-map {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.5rem 0;
+}
+.system-map-flow {
+  margin: 0;
+  font-weight: 600;
+  text-align: center;
+}
+.system-map .zone {
+  border: 1px solid var(--border, #334155);
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+}
+.system-map .zone-core {
+  border-color: #7c3aed;
+}
+.system-map .zone-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted, #94a3b8);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.system-map .zone-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.system-map .part {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #17233f;
+  color: inherit;
+  font: inherit;
+}
+.system-map button.part {
+  cursor: pointer;
+}
+.system-map .part.selected {
+  outline: 2px solid #a78bfa;
+}
+.system-map .part.learned {
+  border-color: #16a34a;
+  background: rgba(22, 163, 74, 0.18);
+}
+.system-map .part.later {
+  opacity: 0.55;
+}
+.system-map .part-check {
+  color: #4ade80;
+  font-weight: 700;
+}
+.system-map.compact .part {
+  padding: 0.2rem 0.45rem;
+  font-size: 0.85rem;
+}
+.part-details {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  border-left: 4px solid #7c3aed;
+  background: rgba(124, 58, 237, 0.07);
+  border-radius: 0 6px 6px 0;
+}
+
+/* Итог модуля на карте */
+.recap {
+  margin-top: 0.75rem;
+  border: 1px dashed var(--border, #334155);
+  border-radius: 8px;
+  padding: 0.5rem 0.8rem;
+}
+.recap > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.recap-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+/* Инженерия контекста */
+.budget {
+  position: relative;
+  height: 1.6rem;
+  margin: 0.5rem 0;
+  border-radius: 6px;
+  background: #17233f;
+  overflow: hidden;
+}
+.budget-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #16a34a;
+  opacity: 0.6;
+}
+.budget.bad .budget-bar {
+  background: #dc2626;
+}
+.budget span {
+  position: relative;
+  padding-left: 0.6rem;
+  line-height: 1.6rem;
+  font-size: 0.85rem;
+}
+.ctx-items {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0;
+}
+
+/* Долгая задача */
+.lr-sessions {
+  padding-left: 1.2rem;
+}
+.lr-sessions > li {
+  margin: 0.4rem 0;
+}
+.lr-sessions li.bad {
+  color: #f87171;
+}
+
+/* Шпаргалка */
+.decision-tree {
+  padding-left: 1.2rem;
+}
+.decision {
+  margin: 0.6rem 0;
+}
+.decision-q {
+  margin: 0 0 0.2rem;
+}
+.decision .yes {
+  color: #4ade80;
+  font-weight: 700;
+}
+.decision .no {
+  margin: 0.3rem 0 0;
+}
+
+/* В тестах варианты ответа всегда в столбик */
+.quiz-block .choice {
+  display: flex;
+  width: fit-content;
+  margin: 0.3rem 0;
+}

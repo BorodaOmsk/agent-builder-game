@@ -6,7 +6,9 @@ import { hrefOf, useRoute } from './router';
 import { useProgress } from './store/progress';
 import { About } from './ui/About';
 import { AUTHOR_URL } from './ui/author';
+import { Cheatsheet } from './ui/Cheatsheet';
 import { Glossary } from './ui/Glossary';
+import { NextSteps } from './ui/NextSteps';
 import { LevelView } from './ui/LevelView';
 import { MapView } from './ui/MapView';
 import { SandboxView } from './ui/SandboxView';
@@ -43,6 +45,12 @@ export function App() {
           <a href={hrefOf({ name: 'glossary' })} aria-current={route.name === 'glossary' ? 'page' : undefined}>
             {t('app.glossary')}
           </a>
+          <a href={hrefOf({ name: 'cheatsheet' })} aria-current={route.name === 'cheatsheet' ? 'page' : undefined}>
+            {t('app.cheatsheet')}
+          </a>
+          <a href={hrefOf({ name: 'next' })} aria-current={route.name === 'next' ? 'page' : undefined}>
+            {t('app.next')}
+          </a>
           <a href={hrefOf({ name: 'about' })} aria-current={route.name === 'about' ? 'page' : undefined}>
             {t('app.about')}
           </a>
@@ -64,6 +72,8 @@ export function App() {
         {route.name === 'sandbox' && <SandboxView />}
         {route.name === 'about' && <About />}
         {route.name === 'glossary' && <Glossary />}
+        {route.name === 'cheatsheet' && <Cheatsheet />}
+        {route.name === 'next' && <NextSteps />}
       </main>
       <footer className="site-footer" data-testid="footer">
         {t('author.footer')} ·{' '}
