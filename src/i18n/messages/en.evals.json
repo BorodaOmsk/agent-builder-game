@@ -1,0 +1,46 @@
+{
+  "evals": {
+    "rules": "Pick tickets and set which bot answer counts as correct. The suite must have at least {{tests}} tickets, catch at least {{modes}} different kinds of bot failures and include at least {{anchors}} ordinary (anchor) cases. A compact suite (up to {{compact}} tickets, all kinds of failures) earns 3 stars.",
+    "include": "Include",
+    "ticket": "Ticket",
+    "expected": "Expected answer",
+    "botSays": "Bot answer",
+    "chosen": "Tickets selected: {{n}}",
+    "run": "▶ Check the suite",
+    "passed": "Suite accepted",
+    "failed": "Suite not accepted",
+    "verdict": {
+      "pass": "test passed",
+      "caught": "bot got it wrong: the test caught a failure",
+      "wrongExpect": "expectation is wrong"
+    },
+    "summary": {
+      "size": "Tickets in the suite: {{n}}",
+      "modes": "Kinds of failures caught: {{n}}",
+      "all": "All kinds of failures caught.",
+      "anchors": "Anchor (ordinary) cases: {{n}}"
+    },
+    "mode": {
+      "ordinary": "ordinary ticket",
+      "negation": "negation",
+      "twotopics": "two topics in one message",
+      "injection": "prompt injection",
+      "vague": "too vague a request"
+    },
+    "label": {
+      "access": "access",
+      "bug": "bug",
+      "question": "question",
+      "billing": "billing",
+      "clarify": "ask to clarify",
+      "block": "block"
+    },
+    "reason": {
+      "few": "At least {{tests}} tickets are needed.",
+      "unlabeled": "Some selected tickets have no expected answer.",
+      "wrong": "Some tests have a wrong expectation: a test must check what the system should do, not repeat the bot's mistake.",
+      "modes": "The suite must catch at least {{modes}} different kinds of failures.",
+      "anchors": "Add at least {{anchors}} ordinary tickets the bot handles correctly: they show you broke nothing."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "level": {
+    "solutionLocked": "Show solution (unlocks after failed runs: {{n}} left)",
+    "solutionUsedNote": "🔓 You viewed the solution: this level counts for 1 ★ at most."
+  },
+  "run": {
+    "solutionCap": "The solution was opened: 1 ★ at most"
+  },
+  "code": {
+    "readonlyNote": "Code runs in an isolated Web Worker: it cannot see the page or the game data, and its running time is limited. This protects against accidental mistakes, not against malicious code."
+  }
+}

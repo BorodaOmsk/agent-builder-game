@@ -1,0 +1,31 @@
+{
+  "notice": {
+    "title": "What the model noticed",
+    "hint": "This is how the model read your prompt. If the task was recognized differently from what you meant, rephrase it.",
+    "eitherNote": "For the rules, either 2+ examples or definitions of all three levels are enough.",
+    "task": { "ok": "Understood the task: {{v}}", "no": "Task not recognized: the model will guess" },
+    "role": { "ok": "Role or tone is set", "no": "No role or tone" },
+    "greeting": { "ok": "There will be a greeting", "no": "No greeting (needs a role, a tone or a request)" },
+    "signature": { "ok": "There will be a signature", "no": "No signature (needs a role, a tone or a request)" },
+    "json": { "ok": "Answer format: JSON", "no": "Format not set: the answer will be free text" },
+    "fields": { "ok": "JSON fields: {{v}}", "no": "Field names not given (for example, key, priority)" },
+    "examples": { "ok": "Examples: {{v}}", "no": "Examples: {{v}} (2 or more needed)" },
+    "definitions": { "ok": "Rules in words: {{v}} of 3", "no": "Rules in words: {{v}} of 3" },
+    "steps": { "ok": "Reasons step by step", "no": "No step-by-step reasoning" },
+    "unknown": { "ok": "Allowed to answer \"I don't know\"", "no": "\"I don't know\" is not allowed: the model will guess" },
+    "brevity": { "ok": "Asks for brevity", "no": "Answer length is not limited" }
+  },
+  "skill": {
+    "classify": "classification",
+    "priority": "priority estimation",
+    "extract": "field extraction",
+    "reply": "customer reply",
+    "summarize": "summarization",
+    "evaluate": "draft review",
+    "judge": "picking the best answer",
+    "plan": "splitting into subtasks",
+    "math": "calculation",
+    "answer": "question answering",
+    "chat": "free chat"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "app": {
+    "glossary": "Glossary"
+  },
+  "glossary": {
+    "title": "Glossary: game block → real system",
+    "intro": "Every game block matches a technique from real agent systems. The right column shows how it looks in the exported code (the Export tab of a builder level).",
+    "block": "Block",
+    "real": "What it is in a real system",
+    "code": "In code",
+    "note": "The game simulates the model, so numbers and behavior here are predictable. A real model answers probabilistically: verify your system with your own tests and metrics.",
+    "terms": "Terms in plain words"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "emb": {
+    "sandbox": "Sandbox: type any query",
+    "vector": "Query vector (coordinates of meaning)",
+    "byMeaning": "Search by meaning (cosine closeness)",
+    "byWords": "Search by words",
+    "nothing": "Nothing found: no words matched",
+    "threshold": "An article counts as found at closeness from {{v}}.",
+    "quiz": "Which article is closest in meaning to each query?"
+  },
+  "retriever": {
+    "keyword": "by words",
+    "semantic": "by meaning"
+  }
+}

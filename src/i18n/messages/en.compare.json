@@ -1,0 +1,9 @@
+{
+  "compare": {
+    "title": "Comparison with the baseline",
+    "mine": "Your solution",
+    "tests": "Tests passed",
+    "cheaper": "Your solution is {{pct}}% cheaper.",
+    "notCheaper": "Your solution is not cheaper than the baseline. Try removing unnecessary steps."
+  }
+}

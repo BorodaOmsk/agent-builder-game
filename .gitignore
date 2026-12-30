@@ -1,0 +1,13 @@
+node_modules
+dist
+playwright-report
+test-results
+*.log
+.DS_Store
+scripts/*.json
+scripts/*.txt
+scripts/py
+.venv-export
+scripts/texts.*.md
+__pycache__/
+*.pyc

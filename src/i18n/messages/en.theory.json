@@ -1,0 +1,9 @@
+{
+  "theory": {
+    "basics": "In plain words",
+    "practice": "How it works in real systems",
+    "sources": "Sources and further reading",
+    "unknownTerm": "Unfamiliar word?",
+    "glossaryLink": "Check the glossary"
+  }
+}

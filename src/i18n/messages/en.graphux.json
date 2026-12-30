@@ -1,0 +1,23 @@
+{
+  "graph": {
+    "links": "Connections",
+    "linkFrom": "From output",
+    "linkTo": "To block",
+    "linkBtn": "Connect",
+    "linkNone": "There are no suitable blocks for this output.",
+    "noLinks": "This block has no connections yet.",
+    "unlink": "Remove connection",
+    "handle": {
+      "out": "output",
+      "attach": "attach to an agent",
+      "team": "team",
+      "handoff": "dialog handoff"
+    },
+    "connections": "Drag connections with the mouse (the dots on a block's edges) or create them in the block settings, in the \"Connections\" section."
+  },
+  "tutorial": {
+    "title": "Tutorial: your first graph",
+    "done": "done",
+    "current": "now"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "graph": { "tabExport": "Экспорт" },
+  "export": {
+    "title": "Экспорт в реальный код",
+    "target": "Библиотека",
+    "targets": { "openai": "OpenAI SDK", "langgraph": "LangGraph" },
+    "about": {
+      "openai": "Один Python-файл на официальном OpenAI SDK. Работает с любым OpenAI-совместимым сервером (задайте OPENAI_BASE_URL).",
+      "langgraph": "Один Python-файл: граф системы собран как StateGraph из LangGraph, модели вызываются через langchain-openai."
+    },
+    "install": "Установка",
+    "note": "Имена моделей берутся из переменных окружения MODEL_LARGE, MODEL_SMALL и EMBEDDING_MODEL. Инструменты и база знаний в файле — демо-заглушки с пометками TODO: подключите свои системы.",
+    "copy": "Скопировать",
+    "copied": "Скопировано ✓",
+    "download": "Скачать {{file}}"
+  }
+}

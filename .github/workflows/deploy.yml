@@ -1,0 +1,65 @@
+
+# Сборка, тесты и публикация на GitHub Pages.
+# Вариант 1 (по умолчанию): папка agent_builder_game — корень отдельного репозитория, APP_DIR: "."
+# Вариант 2 (монорепозиторий): переложите этот файл в <корень>/.github/workflows/ и укажите APP_DIR: agent_builder_game
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  APP_DIR: "."
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.APP_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ env.APP_DIR }}/package-lock.json
+      # Python нужен тестам экспорта: проверка синтаксиса и запуск с поддельной моделью.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install langgraph langchain-openai
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: E2E (Playwright)
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: ${{ env.APP_DIR }}/dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
