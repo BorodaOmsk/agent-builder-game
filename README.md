@@ -80,10 +80,8 @@ python -m venv .venv-export
 
 1. Создайте репозиторий и положите в его корень содержимое этой папки (вместе с `.github/`).
 2. В настройках репозитория: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Сделайте push в `main`. Workflow `.github/workflows/deploy.yml` установит Python с `langgraph` и `langchain-openai` для тестов экспорта, выполнит lint, unit-тесты, сборку и e2e, а затем опубликует `dist/`.
+3. Сделайте push в `main`. Workflow `.github/workflows/deploy.yml` соберёт игру (с проверкой типов) и опубликует `dist/`. Тесты в нём не запускаются, их запускают локально перед push.
 4. Игра откроется по адресу `https://<user>.github.io/<repo>/`.
-
-**Монорепозиторий.** Если папка лежит внутри большого репозитория, перенесите `deploy.yml` в `<корень>/.github/workflows/` и поменяйте в нём `APP_DIR: "."` на `APP_DIR: agent_builder_game`.
 
 Сборка использует относительный `base: './'`, а роутинг работает через `#/…`. Поэтому игра открывается на любом подпути и на любом статическом хостинге без настройки SPA-fallback.
 
